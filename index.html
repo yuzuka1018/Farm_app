@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>農業</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <!-- 農園の情報 -->
+      <section class="farm-info">
+        <p>みんなで育てる共有農園</p>
+        // JSから数字を変更
+        <p>収穫数：<span id="harvest-count">0</span></p>
+      </section>
+
+      <!-- 畑の表示場所 -->
+      <section id="farm-grid" class="farm-grid">
+        <!-- JavaScriptで3×3の畑を表示する -->
+      </section>
+    </main>
+    // 他担当のJSを読み込む
+    <script src="/js/auth-ui.js"></script>
+    <script src="/js/actions.js"></script>
+    <script src="/js/farm-ui.js"></script>
+  </body>
+</html>
