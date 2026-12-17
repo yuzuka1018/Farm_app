@@ -1,23 +1,22 @@
 // public/js/actions.js
 // 村木担当：農園アクション操作（種まき・水やり・収穫）
 
-// 共通：JWT付きでPOSTリクエストを送るヘルパー関数
 async function postAction(url, body = null) {
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem('token');
   if (!token) {
-    alert("ログインが必要です");
+    alert('ログインが必要です');
     return null;
   }
 
   const options = {
-    method: "POST",
+    method: 'POST',
     headers: {
-      Authorization: `Bearer ${token}`,
-    },
+      Authorization: `Bearer ${token}`
+    }
   };
 
   if (body !== null) {
-    options.headers["Content-Type"] = "application/json";
+    options.headers['Content-Type'] = 'application/json';
     options.body = JSON.stringify(body);
   }
 
@@ -26,30 +25,30 @@ async function postAction(url, body = null) {
     const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
-      alert(data.error || "操作に失敗しました");
+      alert(data.error || '操作に失敗しました');
       return null;
     }
 
-    // 成功時：メッセージがあれば表示（任意でトーストや画面表示に変更OK）
+    // 成功
     if (data.message) {
       console.log(data.message);
     }
 
-    // メンバーD（水野さん）が作る再描画関数を呼んで即座に畑を更新
-    if (typeof window.refreshFarm === "function") {
+    // 即座に畑を更新
+    if (typeof window.refreshFarm === 'function') {
       await window.refreshFarm();
     }
 
     return data;
   } catch (err) {
-    console.error("通信エラー:", err);
-    alert("サーバーとの通信に失敗しました");
+    console.error('通信エラー:', err);
+    alert('サーバーとの通信に失敗しました');
     return null;
   }
 }
 
 // 1. 種をまく：POST /api/plots/:plotId/plant
-async function plantCrop(plotId, crop = "tomato") {
+async function plantCrop(plotId, crop = 'tomato') {
   return await postAction(`/api/plots/${plotId}/plant`, { crop });
 }
 
@@ -63,9 +62,8 @@ async function harvestCrop(plotId) {
   return await postAction(`/api/plots/${plotId}/harvest`);
 }
 
-// petite-vue の createApp() にそのまま渡せるオブジェクト
 window.farmActions = {
   plantCrop,
   waterCrop,
-  harvestCrop,
+  harvestCrop
 };
