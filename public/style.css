@@ -1,0 +1,47 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f4f7ef;
+  color: #24321d;
+}
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+form,
+.mode-switch {
+  display: grid;
+  gap: 0.75rem;
+}
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+input,
+button {
+  font: inherit;
+  padding: 0.6rem;
+}
+button {
+  cursor: pointer;
+}
+.farm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.plot {
+  min-height: 150px;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #b8c7aa;
+}
+@media (max-width: 600px) {
+  .farm-grid {
+    grid-template-columns: 1fr;
+  }
+}

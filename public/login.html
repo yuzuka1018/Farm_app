@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>農園アプリ ログイン</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+
+  <body>
+    <main id="auth-app" v-scope="authApp()">
+      <h1>みんなで育てる農園</h1>
+      <div class="mode-switch">
+        <button type="button" @click="mode = 'login'" :disabled="mode === 'login'">ログイン</button>
+        <button type="button" @click="mode = 'register'" :disabled="mode === 'register'">新規登録</button>
+      </div>
+      <form @submit.prevent="submit">
+        <label>ユーザーID <input v-model="userId" required /></label>
+        <label>パスワード <input v-model="password" type="password" minlength="4" required /></label>
+        <button type="submit" v-text="mode === 'login' ? 'ログイン' : '登録'"></button>
+      </form>
+      <p v-if="message" v-text="message"></p>
+    </main>
+
+    <script src="https://unpkg.com/petite-vue"></script>
+    <script src="/js/auth-ui.js"></script>
+  </body>
+</html>

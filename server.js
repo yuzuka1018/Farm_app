@@ -3,9 +3,9 @@ import { Hono } from 'hono';
 import { serveStatic } from 'hono/deno';
 
 // 各メンバーの担当ファイルを読み込み
-import { farmRoute, initFarmPlots } from './routes/farm.js'; //A担当
-import { authRoute } from './routes/auth.js'; // B担当
-import { actionsRoute } from './routes/actions.js'; // C担当
+import { farmRoute, initFarmPlots } from './routes/farm.js';
+import { authRoute } from './routes/auth.js';
+import { actionsRoute } from './routes/actions.js';
 
 const app = new Hono();
 

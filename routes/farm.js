@@ -22,7 +22,7 @@ export async function initFarmPlots() {
         plantedAt: null,
         growTime: 0,
         waterCount: 0,
-        lastWateredAt: null,
+        lastWateredAt: null
       });
     }
   }
@@ -35,14 +35,14 @@ const DEFAULT_CROPS = {
     name: 'トマト',
     growTime: 3600000, // 60分
     waterBonusMs: 300000, // 水やり1回で5分短縮
-    baseScore: 100,
+    baseScore: 100
   },
   radish: {
     name: 'テスト用ラディッシュ',
     growTime: 15000, // 発表デモ用：15秒
     waterBonusMs: 5000, // 水やり1回で5秒短縮
-    baseScore: 50,
-  },
+    baseScore: 50
+  }
 };
 
 async function getCropMaster(cropType) {
@@ -72,7 +72,7 @@ farmRoute.get('/', authMiddleware, async (c) => {
         waterCount: 0,
         progress: 0,
         harvestable: false,
-        remainingMs: 0,
+        remainingMs: 0
       });
       continue;
     }
@@ -98,7 +98,7 @@ farmRoute.get('/', authMiddleware, async (c) => {
       lastWateredAt: plot.lastWateredAt,
       progress, // 成長率（0〜100%）
       harvestable, // 収穫可能か（true / false）
-      remainingMs, // 残り時間（ミリ秒）
+      remainingMs // 残り時間（ミリ秒）
     });
   }
 
@@ -109,6 +109,6 @@ farmRoute.get('/', authMiddleware, async (c) => {
   return c.json({
     plots,
     harvestCount,
-    serverTime: now,
+    serverTime: now
   });
 });

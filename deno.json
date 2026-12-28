@@ -1,0 +1,7 @@
+{
+  "imports": {
+    "hono": "jsr:@hono/hono",
+    "hono/deno": "jsr:@hono/hono/deno",
+    "hono/jwt": "jsr:@hono/hono/jwt"
+  }
+}

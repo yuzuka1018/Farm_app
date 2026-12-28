@@ -1,5 +1,4 @@
-// public/js/actions.js
-// 村木担当：農園アクション操作（種まき・水やり・収穫）
+// 農園アクション操作（種まき・水やり・収穫）
 
 async function postAction(url, body = null) {
   const token = localStorage.getItem('token');
